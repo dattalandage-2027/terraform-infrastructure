@@ -1,6 +1,6 @@
 pipeline {
   agent {
-    label 'terraform-aws'
+    label 'docker-ci'
   }
 
   options {
@@ -21,6 +21,12 @@ pipeline {
     stage('Checkout') {
       steps {
         checkout scm
+      }
+    }
+
+    stage('Terraform CLI') {
+      steps {
+        sh 'terraform version'
       }
     }
 

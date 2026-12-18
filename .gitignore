@@ -1,0 +1,19 @@
+# Terraform working directory and local state
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfstate.d/
+
+# Plans can contain sensitive values
+*.tfplan
+tfplan
+crash.log
+crash.*.log
+
+# Local configuration and credentials
+terraform.tfvars
+*.auto.tfvars
+backend.hcl
+*.pem
+*.key
+credentials

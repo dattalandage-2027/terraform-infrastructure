@@ -27,7 +27,7 @@ variable "environment" {
 }
 
 variable "instance_type" {
-  description = "EC2 instance type. Confirm current pricing and Free Tier eligibility for your account and region."
+  description = "EC2 instance type. Confirm current pricing and Free Tier eligibility for your account s and region."
   type        = string
   default     = "t3.micro"
 }

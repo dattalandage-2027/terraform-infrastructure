@@ -1,4 +1,4 @@
-# Terraform Infrastructure
+# Terraform Infrastructuresss
 
 Terraform configuration for AWS infrastructure. It provisions one Ubuntu 24.04 LTS
 EC2 instance in `ap-south-1` and stores Terraform state in S3.

@@ -89,9 +89,8 @@ do not publish it as an unrestricted Jenkins artifact.
 ## Jenkins setup
 
 Create a Jenkins credential with ID `aws-terraform-credentials` and type **AWS
-Credentials**, then use an agent labelled `docker-ci` with the Terraform CLI
-available in its `PATH`. Configure the Pipeline job as **Pipeline script from SCM**
-with Git branch `*/dev` and
+Credentials**, then use an agent with Terraform and AWS CLI installed. Configure the
+the Pipeline job as **Pipeline script from SCM** with Git branch `*/dev` and
 script path `Jenkinsfile`. The pipeline validates and plans on push; applying is
 limited to the `dev` branch and waits for a Jenkins approval.
 After applying, it prints Terraform outputs for both EC2 instances, including their

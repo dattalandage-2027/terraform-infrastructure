@@ -50,7 +50,7 @@ pipeline {
       }
     }
 
-    stage('Terraform Plan') {
+    stage('Plan Ubuntu EC2 instances') {
       steps {
         withCredentials([
           [$class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'aws-terraform-credentials'],
@@ -65,12 +65,9 @@ pipeline {
       }
     }
 
-    stage('Apply dev to AWS') {
-      when {
-        expression { env.GIT_BRANCH == 'origin/dev' || env.GIT_BRANCH == 'dev' }
-      }
+    stage('Apply Ubuntu EC2 on dev') {
       steps {
-        input message: 'Review the Terraform plan, then approve AWS changes?', ok: 'Apply'
+        input message: 'Review the Ubuntu EC2 plan, then approve AWS changes?', ok: 'Apply'
 
         withCredentials([
           [$class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'aws-terraform-credentials'],
@@ -80,6 +77,7 @@ pipeline {
           sh '''
             terraform init -input=false -backend-config="$TF_BACKEND_CONFIG"
             terraform apply -input=false -auto-approve tfplan
+            echo 'Ubuntu EC2 instance IDs, IPs, and SSH commands:'
             terraform output -no-color
           '''
         }
